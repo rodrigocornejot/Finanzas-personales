@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Finanzas Personales</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:linear-gradient(135deg,#ffeef5,#ffd6e7);
+font-family:'Segoe UI',sans-serif;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.menu-container{
+text-align:center;
+}
+
+.titulo{
+font-size:40px;
+font-weight:700;
+color:#d63384;
+margin-bottom:40px;
+}
+
+.menu-card{
+background:white;
+padding:50px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+.btn-menu{
+padding:18px;
+font-size:18px;
+font-weight:500;
+border-radius:12px;
+margin:10px;
+width:220px;
+transition:0.2s;
+}
+
+.btn-movimiento{
+background:#4dabf7;
+border:none;
+}
+
+.btn-categorias{
+background:#51cf66;
+border:none;
+}
+
+.btn-dashboard{
+background:#343a40;
+border:none;
+}
+
+.btn-lista{
+background:#f783ac;
+border:none;
+}
+
+.btn-menu:hover{
+transform:scale(1.05);
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="menu-container">
+
+<div class="menu-card">
+
+<h1 class="titulo">💰 Finanzas Personales</h1>
+
+<div class="d-flex flex-wrap justify-content-center">
+
+<a href="{% url 'agregar_movimiento' %}" class="btn btn-menu btn-movimiento text-white">
+💳 Registrar Movimiento
+</a>
+
+<a href="{% url 'lista_categorias' %}" class="btn btn-menu btn-categorias text-white">
+🏷 Categorías
+</a>
+
+<a href="{% url 'dashboard' %}" class="btn btn-menu btn-dashboard text-white">
+📊 Dashboard
+</a>
+
+<a href="{% url 'lista_movimientos' %}" class="btn btn-menu btn-lista text-white">
+📋 Movimientos
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

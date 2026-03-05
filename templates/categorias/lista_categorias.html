@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Categorías</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#ffeef5;
+font-family:'Segoe UI',sans-serif;
+}
+
+.card-categorias{
+background:white;
+border-radius:15px;
+padding:30px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.titulo{
+color:#d63384;
+font-weight:600;
+}
+
+.subtitulo{
+color:#e64980;
+font-weight:600;
+margin-top:25px;
+}
+
+.btn-menu{
+background:#ffd6e7;
+border:none;
+color:#b5179e;
+font-weight:500;
+}
+
+.btn-menu:hover{
+background:#ffc2dd;
+}
+
+.btn-nueva{
+background:#f783ac;
+border:none;
+}
+
+.btn-nueva:hover{
+background:#e64980;
+}
+
+.btn-editar{
+background:#ffd6e7;
+border:none;
+}
+
+.btn-eliminar{
+background:#ffccd5;
+border:none;
+}
+
+thead{
+background:#ffd6e7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<a href="{% url 'menu' %}" class="btn btn-menu mb-3">
+← Volver al menú
+</a>
+
+<div class="card-categorias">
+
+<h3 class="titulo mb-4">🏷️ Categorías</h3>
+
+<a href="{% url 'crear_categoria' %}" class="btn btn-nueva mb-4">
++ Nueva categoría
+</a>
+
+<!-- CATEGORIAS DE INGRESO -->
+
+<h5 class="subtitulo">💰 Categorías de Ingreso</h5>
+
+<table class="table table-hover">
+
+<thead>
+<tr>
+<th>Nombre</th>
+<th class="text-center">Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for categoria in categorias_ingreso %}
+
+<tr>
+
+<td>{{ categoria.nombre }}</td>
+
+<td class="text-center">
+
+<a href="{% url 'editar_categoria' categoria.id %}" class="btn btn-sm btn-editar">
+Editar
+</a>
+
+<a href="{% url 'eliminar_categoria' categoria.id %}" class="btn btn-sm btn-eliminar">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="2">No hay categorías de ingreso</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<!-- CATEGORIAS DE EGRESO -->
+
+<h5 class="subtitulo">💸 Categorías de Egreso</h5>
+
+<table class="table table-hover">
+
+<thead>
+<tr>
+<th>Nombre</th>
+<th class="text-center">Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for categoria in categorias_egreso %}
+
+<tr>
+
+<td>{{ categoria.nombre }}</td>
+
+<td class="text-center">
+
+<a href="{% url 'editar_categoria' categoria.id %}" class="btn btn-sm btn-editar">
+Editar
+</a>
+
+<a href="{% url 'eliminar_categoria' categoria.id %}" class="btn btn-sm btn-eliminar">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="2">No hay categorías de egreso</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>
