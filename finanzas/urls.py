@@ -18,4 +18,14 @@ urlpatterns = [
     path('categorias/eliminar/<int:id>/', views.eliminar_categoria, name='eliminar_categoria'),
 
     path('movimientos/', views.lista_movimientos, name='lista_movimientos'),
+
+    path("gastos-fijos/", views.lista_gastos_fijos, name="lista_gastos_fijos"),
+
+    path("gastos-fijos/agregar/", views.agregar_gasto_fijo, name="agregar_gasto_fijo"),
+
+    path(
+    "gastos-fijos/editar/<int:id>/",
+    views.editar_gasto_fijo,
+    name="editar_gasto_fijo"
+),
 ]

@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Movimiento, Categoria
-from .forms import MovimientoForm, CategoriaForm
+from .models import Movimiento, Categoria, GastoFijo
+from .forms import MovimientoForm, CategoriaForm, GastoFijoForm
 from django.db.models import Sum
 
 def menu(request):
@@ -102,18 +102,23 @@ def crear_categoria(request):
         'form': form
     })
 
-def editar_categoria(request,id):
+def editar_categoria(request, id):
 
-    categoria = get_object_or_404(Categoria,id=id)
+    categoria = get_object_or_404(Categoria, id=id)
 
-    form = CategoriaForm(request.POST or None,instance=categoria)
+    if request.method == "POST":
 
-    if form.is_valid():
-        form.save()
-        return redirect('lista_categorias')
+        form = CategoriaForm(request.POST, instance=categoria)
 
-    return render(request,'categorias/form.html',{
-        'form': form
+        if form.is_valid():
+            form.save()
+            return redirect("lista_categorias")
+
+    else:
+        form = CategoriaForm(instance=categoria)
+
+    return render(request, "categorias/crear_categoria.html", {
+        "form": form
     })
 
 
@@ -126,8 +131,61 @@ def eliminar_categoria(request,id):
 
 def lista_movimientos(request):
 
-    movimientos = Movimiento.objects.all().order_by('-fecha')
+    ingresos = Movimiento.objects.filter(tipo='INGRESO').order_by('-fecha')
+    egresos = Movimiento.objects.filter(tipo='EGRESO').order_by('-fecha')
 
     return render(request,'movimientos/lista_movimientos.html',{
-        'movimientos': movimientos
+        'ingresos': ingresos,
+        'egresos': egresos
+    })
+
+def lista_gastos_fijos(request):
+
+    gastos = GastoFijo.objects.all()
+
+    total = GastoFijo.objects.aggregate(
+        total=Sum("monto")
+    )["total"] or 0
+
+    return render(request,"gastos_fijos/lista_gastos_fijos.html",{
+        "gastos":gastos,
+        "total":total
+    })
+
+def agregar_gasto_fijo(request):
+
+    if request.method == "POST":
+
+        form = GastoFijoForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect("lista_gastos_fijos")
+
+    else:
+
+        form = GastoFijoForm()
+
+    return render(request,"gastos_fijos/agregar_gasto_fijo.html",{
+        "form":form
+    })
+
+def editar_gasto_fijo(request, id):
+
+    gasto = get_object_or_404(GastoFijo, id=id)
+
+    if request.method == "POST":
+
+        form = GastoFijoForm(request.POST, instance=gasto)
+
+        if form.is_valid():
+            form.save()
+            return redirect("lista_gastos_fijos")
+
+    else:
+
+        form = GastoFijoForm(instance=gasto)
+
+    return render(request,"gastos_fijos/editar_gasto_fijo.html",{
+        "form":form
     })

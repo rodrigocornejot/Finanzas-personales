@@ -10,40 +10,67 @@
 <style>
 
 body{
-background:#ffeef5;
+background:#f1f3f5;
 font-family:'Segoe UI',sans-serif;
 }
 
+/* TARJETA */
+
 .card-form{
-background:white;
-border-radius:15px;
+background:#ffffff;
+border-radius:14px;
 padding:35px;
-box-shadow:0 10px 25px rgba(0,0,0,0.08);
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
 }
 
+/* TITULO */
+
 .titulo{
-color:#d63384;
+color:#2c3e50;
 font-weight:600;
 }
 
+/* BOTON MENU */
+
 .btn-menu{
-background:#ffd6e7;
+background:#495057;
 border:none;
-color:#b5179e;
-font-weight:500;
+color:white;
+border-radius:8px;
+padding:8px 16px;
 }
 
 .btn-menu:hover{
-background:#ffc2dd;
+background:#343a40;
 }
 
+/* BOTON GUARDAR */
+
 .btn-guardar{
-background:#f783ac;
+background:#4dabf7;
 border:none;
+color:white;
+border-radius:8px;
+font-weight:500;
 }
 
 .btn-guardar:hover{
-background:#e64980;
+background:#339af0;
+}
+
+/* INPUTS */
+
+input, select{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:1px solid #ced4da;
+}
+
+input:focus, select:focus{
+outline:none;
+border-color:#4dabf7;
+box-shadow:0 0 0 2px rgba(77,171,247,0.25);
 }
 
 </style>
@@ -55,7 +82,7 @@ background:#e64980;
 <div class="container mt-5">
 
 <a href="{% url 'menu' %}" class="btn btn-menu mb-3">
-← Volver al menú
+⬅ Volver al menú
 </a>
 
 <div class="row justify-content-center">
@@ -81,7 +108,7 @@ background:#e64980;
 </div>
 
 <button class="btn btn-guardar w-100">
-Guardar categoría
+💾 Guardar categoría
 </button>
 
 </form>

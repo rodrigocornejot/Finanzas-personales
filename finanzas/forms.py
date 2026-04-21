@@ -1,5 +1,5 @@
 from django import forms
-from .models import Movimiento, Categoria
+from .models import Movimiento, Categoria, GastoFijo
 
 class MovimientoForm(forms.ModelForm):
 
@@ -15,3 +15,9 @@ class CategoriaForm(forms.ModelForm):
     class Meta:
         model = Categoria
         fields = ['nombre', 'tipo']
+
+class GastoFijoForm(forms.ModelForm):
+
+    class Meta:
+        model = GastoFijo
+        fields = ["nombre", "monto"]
